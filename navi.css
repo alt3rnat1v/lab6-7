@@ -1,0 +1,307 @@
+:root {
+  --bg-a: #0f1724;
+  --bg-b: #071129;
+  --accent: #ffd400;
+  --muted: #9aa4b2;
+  --speed: 1;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  background: linear-gradient(120deg, var(--bg-a), var(--bg-b));
+  color: #fff;
+}
+
+.wrap {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 20px;
+}
+
+/* ЗМІНИ ДЛЯ HEADER ТА ЛОГОТИПА */
+header {
+  display: block;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* Старий логотип NAVI приховано */
+.logo {
+  display: none;
+}
+
+/* Центральне логотип */
+.logo-center {
+  text-align: center;
+  margin: 20px auto 30px auto;
+  width: 100%;
+}
+
+.navi-logo-img {
+  max-width: 300px;
+  height: auto;
+  display: inline-block;
+  margin: 0 auto;
+}
+
+/* Заголовок під логотипом */
+.header-center {
+  text-align: center;
+  margin-top: 10px;
+  margin-bottom: 30px;
+}
+
+.header-center h1 {
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+}
+
+.header-center .lead {
+  max-width: 800px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+/* Старі стилі для main-nav */
+.main-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.main-nav a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* HERO SECTION */
+.hero {
+  position: relative;
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.02));
+  overflow: hidden;
+}
+
+.bg-orb {
+  position: absolute;
+  right: -120px;
+  top: -80px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 212, 0, 0.12), transparent 30%);
+  filter: blur(40px);
+  transform: translateZ(0);
+}
+
+/* CARDS */
+.cards {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.card {
+  flex: 1 1 180px;
+  min-width: 180px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+  padding: 12px;
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+  animation: float 6s linear infinite;
+  animation-duration: calc(6s / var(--speed));
+  animation-play-state: paused;
+}
+
+.card.running {
+  animation-play-state: running;
+}
+
+.player {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.avatar-img {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 2px solid rgba(0, 0, 0, 0.15);
+}
+
+.meta small {
+  color: var(--muted);
+  display: block;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* TICKER */
+.ticker {
+  margin-top: 16px;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  padding: 10px 0;
+}
+
+.marquee {
+  display: inline-block;
+  white-space: nowrap;
+  animation: marq calc(12s / var(--speed)) linear infinite;
+  animation-play-state: paused;
+}
+
+.marquee.running {
+  animation-play-state: running;
+}
+
+@keyframes marq {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* CONTROLS */
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+button {
+  background: #0b1220;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* TOURNAMENTS */
+.tournaments {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.tournament {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;
+  max-width: 400px;
+}
+
+.tournament:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+.tourn-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.tourn-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.7));
+  color: #fff;
+  padding: 12px 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* BIO TEXT */
+.bio {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.small-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+/* АДАПТИВНІСТЬ */
+@media (max-width: 768px) {
+  .navi-logo-img {
+    max-width: 200px;
+  }
+  
+  .header-center h1 {
+    font-size: 1.5rem;
+  }
+  
+  .header-center .lead {
+    font-size: 1rem;
+  }
+  
+  .cards {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .navi-logo-img {
+    max-width: 150px;
+  }
+  
+  .header-center h1 {
+    font-size: 1.3rem;
+  }
+  
+  .header-center .lead {
+    font-size: 0.9rem;
+  }
+  
+  .wrap {
+    padding: 15px;
+    margin: 15px auto;
+  }
+}
+
+/* Додаткові медіа-запити для менших екранів */
+@media (max-width: 640px) {
+  .cards {
+    flex-direction: column;
+  }
+  
+  .controls {
+    justify-content: center;
+  }
+  
+  button {
+    flex: 1;
+    min-width: 120px;
+  }
+}
